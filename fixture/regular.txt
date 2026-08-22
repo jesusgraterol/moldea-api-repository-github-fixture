@@ -1,0 +1,2 @@
+moldea repository reader fixture
+regular file
