@@ -4,7 +4,7 @@ Public GitHub repository fixture for testing the `@moldea/api-repository-github`
 
 ## Fixture contract
 
-The `main` branch contains the baseline snapshot. The `snapshot_variant` branch starts from that baseline, changes `fixture/branch-state.txt`, and adds `fixture/variant-only.txt`. Tests must treat both branches as immutable inputs and must never update them during execution.
+The `main` branch contains the baseline snapshot. The `snapshot_variant` branch starts from that baseline, changes `fixture/branch-state.txt`, and adds `fixture/variant-only.txt`. The `cross_composition_fixture` branch starts from the baseline and adds a valid, representative `moldea/**` project plus related and unrelated implementation files. Tests must treat every published fixture branch as an immutable input and must never update one during execution.
 
 | Path | Git representation | Purpose |
 | --- | --- | --- |
@@ -19,3 +19,9 @@ The `main` branch contains the baseline snapshot. The `snapshot_variant` branch 
 | `fixture/branch-state.txt` | regular file (`100644`) | Distinguishes the baseline and variant snapshots. |
 
 The fixture intentionally contains no credentials, generated output, Git LFS objects, or submodules. Synthetic provider tests own malformed-response and gitlink coverage without introducing another external repository dependency.
+
+## Cross-composition contract
+
+The `cross_composition_fixture` branch supports equivalence checks between the GitHub reader, Repository FS, Core, and the canonical CLI composition. Its `moldea/moldea.yaml` manifest exercises exact bindings and exact and glob `affectedBy` relationships across context, decisions, an agent, a tool, and a skill.
+
+The branch also contains an unrelated source area. Structural Core inspection may inspect repository metadata for declared relationships, but it must not materialize unrelated source-file content. Tests may read every bounded fixture file only when verifying complete source equivalence.

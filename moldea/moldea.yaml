@@ -1,0 +1,57 @@
+version: 1
+
+context:
+  /moldea/context/repository-reading.md:
+    bindings:
+      - path: /src/repository/reader.ts
+        symbol: readRepositoryFile
+    affectedBy:
+      - /src/repository/**
+
+decisions:
+  /moldea/decisions/1786131723456-pin-repository-snapshots.md:
+    affectedBy:
+      - /src/repository/reader.ts
+
+agents:
+  repository-analyst:
+    runtime:
+      id: custom
+      guidance: /moldea/runtimes/custom-runtime.md
+
+    context:
+      - /moldea/context/repository-reading.md
+
+    decisions:
+      - /moldea/decisions/1786131723456-pin-repository-snapshots.md
+
+    bindings:
+      runtimeAgent:
+        path: /src/agents/repository-analyst.ts
+        symbol: repositoryAnalyst
+
+    tools:
+      read-repository-file:
+        name: read_repository_file
+        description: Reads one selected repository file when analysis requires its exact committed content.
+        implementation:
+          path: /src/tools/read-repository-file.ts
+          symbol: readRepositoryFileTool
+        affectedBy:
+          - /src/repository/**
+
+    skills:
+      trace-impact:
+        name: trace-impact
+        description: Traces declared repository relationships when a change may affect project context or agent behavior.
+        implementation:
+          path: /src/skills/trace-impact.md
+        affectedBy:
+          - /src/workflows/**
+
+    affectedBy:
+      - /src/agents/**
+      - /src/workflows/**
+
+    mirrors:
+      - /runtime/instructions/repository-analyst.md
