@@ -1,6 +1,17 @@
 version: 1
 
 context:
+  /moldea/project.md:
+    affectedBy:
+      - /src/workflows/**
+
+  /moldea/context/assurance-evidence.md:
+    bindings:
+      - path: /src/workflows/assurance.ts
+        symbol: selectAssurancePaths
+    affectedBy:
+      - /src/contracts/**
+
   /moldea/context/repository-reading.md:
     bindings:
       - path: /src/repository/reader.ts
@@ -13,7 +24,60 @@ decisions:
     affectedBy:
       - /src/repository/reader.ts
 
+unresolved:
+  assurance-diff-owner:
+    category: ownership
+    effect: warning
+    description: Ownership of the future PR diff composition remains unresolved.
+    resolution: Assign the PR Assurance worker module as part of its focused implementation.
+    related:
+      - path: /src/workflows/assurance.ts
+        symbol: selectAssurancePaths
+
 agents:
+  assurance-reviewer:
+    runtime:
+      id: openai
+      guidance: /moldea/runtimes/openai.md
+
+    context:
+      - /moldea/context/assurance-evidence.md
+      - /moldea/context/repository-reading.md
+
+    decisions:
+      - /moldea/decisions/1786131723456-pin-repository-snapshots.md
+
+    bindings:
+      runtimeAgent:
+        path: /src/openai/assurance-reviewer.ts
+        symbol: assuranceReviewer
+      instructionLoader:
+        path: /src/openai/instructions.ts
+        symbol: loadAssuranceReviewerInstruction
+
+    tools:
+      inspect-change:
+        name: inspect_change
+        description: Inspects one selected changed file and returns source-grounded behavioral evidence.
+        implementation:
+          path: /src/openai/inspect-change.ts
+          symbol: inspectChange
+        registration:
+          path: /src/openai/inspect-change.ts
+          symbol: inspectChangeTool
+        inputSchema:
+          path: /src/openai/contracts.ts
+          symbol: InspectChangeInput
+        outputSchema:
+          path: /src/openai/contracts.ts
+          symbol: InspectChangeOutput
+        affectedBy:
+          - /src/openai/**
+
+    affectedBy:
+      - /src/openai/**
+      - /src/workflows/**
+
   repository-analyst:
     runtime:
       id: custom
@@ -25,18 +89,44 @@ agents:
     decisions:
       - /moldea/decisions/1786131723456-pin-repository-snapshots.md
 
+    variables:
+      REPOSITORY_SCOPE:
+        description: The repository-root scope authorized for the current analysis.
+
     bindings:
       runtimeAgent:
         path: /src/agents/repository-analyst.ts
         symbol: repositoryAnalyst
+      inputSchema:
+        path: /src/contracts/repository-analysis.ts
+        symbol: RepositoryAnalysisInput
+      outputSchema:
+        path: /src/contracts/repository-analysis.ts
+        symbol: RepositoryAnalysisOutput
+      instructionLoader:
+        path: /src/instructions/repository-analyst.ts
+        symbol: loadRepositoryAnalystInstruction
+      variableProviders:
+        REPOSITORY_SCOPE:
+          path: /src/variables/repository-scope.ts
+          symbol: provideRepositoryScope
 
     tools:
       read-repository-file:
         name: read_repository_file
         description: Reads one selected repository file when analysis requires its exact committed content.
         implementation:
+          path: /src/repository/reader.ts
+          symbol: readRepositoryFile
+        registration:
           path: /src/tools/read-repository-file.ts
           symbol: readRepositoryFileTool
+        inputSchema:
+          path: /src/contracts/repository-analysis.ts
+          symbol: ReadRepositoryFileInput
+        outputSchema:
+          path: /src/contracts/repository-analysis.ts
+          symbol: ReadRepositoryFileOutput
         affectedBy:
           - /src/repository/**
 
@@ -46,6 +136,9 @@ agents:
         description: Traces declared repository relationships when a change may affect project context or agent behavior.
         implementation:
           path: /src/skills/trace-impact.md
+        registration:
+          path: /src/skills/trace-impact.ts
+          symbol: traceImpactSkill
         affectedBy:
           - /src/workflows/**
 
@@ -55,3 +148,13 @@ agents:
 
     mirrors:
       - /runtime/instructions/repository-analyst.md
+
+    unresolved:
+      relationship-owner:
+        category: ownership
+        effect: informational
+        description: Ownership of semantic relationship inference remains unresolved.
+        resolution: Assign the future Assurance analysis module before semantic inference is implemented.
+        related:
+          - path: /src/repository/relationships.ts
+            symbol: selectExactRelationships
