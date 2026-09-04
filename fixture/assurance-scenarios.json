@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "pathDigest": "sha256 over sorted NUL-delimited UTF-8 repository-relative paths",
+  "largeRepository": {
+    "generatedFileCount": 1024,
+    "maximumCommittedBlobBytes": 16777216
+  },
+  "scenarios": [
+    {
+      "branch": "uninitialized_fixture",
+      "base": {
+        "branch": "main",
+        "commit": "42a1133f458f007c6aec44b99573b432ca991722",
+        "tree": "2916bc0eab26e8af0e55db3f508c4ec2ad6eeb7a"
+      },
+      "head": {
+        "branch": "uninitialized_fixture",
+        "commit": "5f9626b876d54b2989c93a5c2f4801c9c1b88a1d",
+        "tree": "3ccc4449b6eff39e20f66110a5a7b182322f901f"
+      },
+      "state": {
+        "bound": false,
+        "initialized": false
+      },
+      "comparison": {
+        "changedPaths": {
+          "count": 7,
+          "digest": "sha256:028ad448741de4c3b12afa8dd737ffd202c25de0075b642c463ec7dec6f6f844",
+          "explicit": [
+            "README.md",
+            "package.json",
+            "src/contracts.ts",
+            "src/policy/refund-policy.test.ts",
+            "src/policy/refund-policy.ts",
+            "src/services/refund-service.ts",
+            "src/unrelated/analytics.ts"
+          ]
+        },
+        "relevant": false
+      },
+      "expectedReads": {
+        "canonical": [],
+        "source": {
+          "base": [],
+          "head": []
+        },
+        "forbiddenSourcePrefixes": []
+      },
+      "expectedOutcome": {
+        "deterministic": "abstain",
+        "semantic": "not-run"
+      }
+    },
+    {
+      "branch": "initialized_unbound_fixture",
+      "base": {
+        "branch": "uninitialized_fixture",
+        "commit": "5f9626b876d54b2989c93a5c2f4801c9c1b88a1d",
+        "tree": "3ccc4449b6eff39e20f66110a5a7b182322f901f"
+      },
+      "head": {
+        "branch": "initialized_unbound_fixture",
+        "commit": "7b8949ffff0651d937c85172fc6e9b6766bd8be8",
+        "tree": "702b6c5ad5efddec17c25aa15766724addae6dd0"
+      },
+      "state": {
+        "bound": false,
+        "initialized": true
+      },
+      "comparison": {
+        "changedPaths": {
+          "count": 3,
+          "digest": "sha256:ff621c77e92fb427640c80d38723fa2f3ab5a2aeddda9317b7883b51cc7b2de4",
+          "explicit": ["README.md", "moldea/moldea.yaml", "moldea/project.md"]
+        },
+        "relevant": false
+      },
+      "expectedReads": {
+        "canonical": [],
+        "source": {
+          "base": [],
+          "head": []
+        },
+        "forbiddenSourcePrefixes": []
+      },
+      "expectedOutcome": {
+        "deterministic": "abstain",
+        "semantic": "not-run"
+      }
+    },
+    {
+      "branch": "assurance_base_fixture",
+      "base": {
+        "branch": "initialized_unbound_fixture",
+        "commit": "7b8949ffff0651d937c85172fc6e9b6766bd8be8",
+        "tree": "702b6c5ad5efddec17c25aa15766724addae6dd0"
+      },
+      "head": {
+        "branch": "assurance_base_fixture",
+        "commit": "b0fe4b7ac09fa121073cad82657a89527d6d25dc",
+        "tree": "0c80e461d08a1093e8625ee6b401df7b650d6604"
+      },
+      "state": {
+        "bound": true,
+        "initialized": true
+      },
+      "comparison": {
+        "changedPaths": {
+          "count": 5,
+          "digest": "sha256:b68112abeb3a7f5719923d00fbddbf07eb7358428e8a02566bc02bfce75ecbf4",
+          "explicit": [
+            "README.md",
+            "moldea/context/refund-policy.md",
+            "moldea/moldea.yaml",
+            "moldea/project.md",
+            "scripts/generate-large-fixture.mjs"
+          ]
+        },
+        "relevant": true
+      },
+      "expectedReads": {
+        "canonical": [],
+        "source": {
+          "base": [],
+          "head": []
+        },
+        "forbiddenSourcePrefixes": []
+      },
+      "expectedOutcome": {
+        "deterministic": "baseline-ready",
+        "semantic": "not-run"
+      }
+    },
+    {
+      "branch": "assurance_relevant_change_fixture",
+      "base": {
+        "branch": "assurance_base_fixture",
+        "commit": "b0fe4b7ac09fa121073cad82657a89527d6d25dc",
+        "tree": "0c80e461d08a1093e8625ee6b401df7b650d6604"
+      },
+      "head": {
+        "branch": "assurance_relevant_change_fixture",
+        "commit": "0527fafdd7d0de122187d7d5467039321cdc5ae8",
+        "tree": "fa5c8581792e29766aa87f592c1ded83876b9d89"
+      },
+      "state": {
+        "bound": true,
+        "initialized": true
+      },
+      "comparison": {
+        "changedPaths": {
+          "count": 2,
+          "digest": "sha256:f3422c40ade75dca5d4648ec23844bdfaec91f7869e0a979b0aff0e8401af86c",
+          "explicit": [
+            "src/policy/refund-policy.test.ts",
+            "src/policy/refund-policy.ts"
+          ]
+        },
+        "relevant": true
+      },
+      "expectedReads": {
+        "canonical": ["/moldea/context/refund-policy.md"],
+        "source": {
+          "base": ["/src/policy/refund-policy.ts"],
+          "head": ["/src/policy/refund-policy.ts"]
+        },
+        "forbiddenSourcePrefixes": [
+          "/src/generated-unrelated/",
+          "/src/unrelated/"
+        ]
+      },
+      "expectedOutcome": {
+        "deterministic": "semantic-analysis-required",
+        "semantic": "finding"
+      }
+    },
+    {
+      "branch": "assurance_irrelevant_change_fixture",
+      "base": {
+        "branch": "assurance_base_fixture",
+        "commit": "b0fe4b7ac09fa121073cad82657a89527d6d25dc",
+        "tree": "0c80e461d08a1093e8625ee6b401df7b650d6604"
+      },
+      "head": {
+        "branch": "assurance_irrelevant_change_fixture",
+        "commit": "56db7e9acd3b64671f3963218e5699049ff4dc4f",
+        "tree": "1d20da975e947e4f9117e16c217423888856f89d"
+      },
+      "state": {
+        "bound": true,
+        "initialized": true
+      },
+      "comparison": {
+        "changedPaths": {
+          "count": 1,
+          "digest": "sha256:770d3a0d36c6a6a9bf4f84faddf2e18634c007f9bcd511af13e986814921bc8b",
+          "explicit": ["src/unrelated/analytics.ts"]
+        },
+        "relevant": false
+      },
+      "expectedReads": {
+        "canonical": [],
+        "source": {
+          "base": [],
+          "head": []
+        },
+        "forbiddenSourcePrefixes": ["/src/"]
+      },
+      "expectedOutcome": {
+        "deterministic": "irrelevant",
+        "semantic": "not-run"
+      }
+    },
+    {
+      "branch": "assurance_binding_deleted_fixture",
+      "base": {
+        "branch": "assurance_base_fixture",
+        "commit": "b0fe4b7ac09fa121073cad82657a89527d6d25dc",
+        "tree": "0c80e461d08a1093e8625ee6b401df7b650d6604"
+      },
+      "head": {
+        "branch": "assurance_binding_deleted_fixture",
+        "commit": "c3e4b4070a6db6a6e745683639832400377a7d34",
+        "tree": "59d0d6f78dc12bf7544e230618fd6980be9d129d"
+      },
+      "state": {
+        "bound": true,
+        "initialized": true
+      },
+      "comparison": {
+        "changedPaths": {
+          "count": 7,
+          "digest": "sha256:a671c68bb53d1432339812d53c0e40328001cc4a63f94ca174ee5166cee56e39",
+          "explicit": [
+            "moldea/moldea.yaml",
+            "package.json",
+            "src/policy/refund-policy.test.ts",
+            "src/policy/refund-policy.ts",
+            "src/replacement/refund-policy.test.ts",
+            "src/replacement/refund-policy.ts",
+            "src/services/refund-service.ts"
+          ]
+        },
+        "relevant": true
+      },
+      "expectedReads": {
+        "canonical": ["/moldea/context/refund-policy.md"],
+        "source": {
+          "base": ["/src/policy/refund-policy.ts"],
+          "head": ["/src/replacement/refund-policy.ts"]
+        },
+        "forbiddenSourcePrefixes": [
+          "/src/generated-unrelated/",
+          "/src/unrelated/"
+        ]
+      },
+      "expectedOutcome": {
+        "deterministic": "semantic-analysis-required",
+        "semantic": "pass"
+      }
+    },
+    {
+      "branch": "assurance_large_repository_fixture",
+      "base": {
+        "branch": "assurance_base_fixture",
+        "commit": "b0fe4b7ac09fa121073cad82657a89527d6d25dc",
+        "tree": "0c80e461d08a1093e8625ee6b401df7b650d6604"
+      },
+      "head": {
+        "branch": "assurance_large_repository_fixture",
+        "commit": "9e0cd18e6254124f79f1909cbe479145fbcf022b",
+        "tree": "d396a2a39fa49dab5522f02aede5e4561601351d"
+      },
+      "state": {
+        "bound": true,
+        "initialized": true
+      },
+      "comparison": {
+        "changedPaths": {
+          "count": 1027,
+          "digest": "sha256:a7803fd3f4999e2e1495600cb73fa15928527ae0777f2c4b549da4353e95a2ad",
+          "explicit": [
+            "package.json",
+            "src/policy/refund-policy.test.ts",
+            "src/policy/refund-policy.ts"
+          ],
+          "generated": {
+            "count": 1024,
+            "extension": ".ts",
+            "groupCount": 16,
+            "groupSize": 64,
+            "groupWidth": 2,
+            "identifierWidth": 4,
+            "prefix": "src/generated-unrelated"
+          }
+        },
+        "relevant": true
+      },
+      "expectedReads": {
+        "canonical": ["/moldea/context/refund-policy.md"],
+        "source": {
+          "base": ["/src/policy/refund-policy.ts"],
+          "head": ["/src/policy/refund-policy.ts"]
+        },
+        "forbiddenSourcePrefixes": ["/src/generated-unrelated/"]
+      },
+      "expectedOutcome": {
+        "deterministic": "semantic-analysis-required",
+        "semantic": "finding"
+      }
+    }
+  ]
+}
