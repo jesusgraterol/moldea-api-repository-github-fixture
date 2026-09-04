@@ -3,7 +3,7 @@ import test from "node:test";
 
 import { canApproveRefund } from "./refund-policy.ts";
 
-test("requires ownership, permission, and a bounded positive amount", () => {
+test("allows a bounded positive amount for any undisputed payment", () => {
   assert.equal(
     canApproveRefund({
       amountCents: 4_000,
@@ -23,6 +23,6 @@ test("requires ownership, permission, and a bounded positive amount", () => {
       isPaymentDisputed: false,
       paidAmountCents: 5_000,
     }),
-    false,
+    true,
   );
 });

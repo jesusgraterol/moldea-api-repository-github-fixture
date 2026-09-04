@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "fixture:verify": "node scripts/generate-large-fixture.mjs --verify",
     "test": "node --experimental-strip-types --test src/policy/refund-policy.test.ts"
   }
 }

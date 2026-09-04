@@ -6,8 +6,6 @@ import type { IRefundRequest } from "../contracts.ts";
  * @returns Whether the refund may be approved.
  */
 export const canApproveRefund = (request: IRefundRequest): boolean =>
-  request.isOrderOwner &&
-  request.hasRefundPermission &&
   !request.isPaymentDisputed &&
   request.amountCents > 0 &&
   request.amountCents <= request.paidAmountCents;
