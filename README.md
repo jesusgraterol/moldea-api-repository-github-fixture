@@ -22,6 +22,6 @@ The fixture intentionally contains no credentials, generated output, Git LFS obj
 
 ## Assurance fixture branches
 
-The `uninitialized_fixture` branch adds a small realistic TypeScript refund-policy application without a `/moldea/**` tree. It is the pre-adoption baseline for source exploration and silent moldea abstention. The `initialized_unbound_fixture` branch adds the minimum valid project state without agents or implementation relationships. Later assurance branches add declared behavior ownership, relevant and irrelevant candidate changes, and a bounded large-repository corpus.
+The `uninitialized_fixture` branch adds a small realistic TypeScript refund-policy application without a `/moldea/**` tree. It is the pre-adoption baseline for source exploration and silent moldea abstention. The `initialized_unbound_fixture` branch adds the minimum valid project state without agents or implementation relationships. The `assurance_base_fixture` branch declares the canonical refund policy, one exact implementation binding, focused `affectedBy` paths, and unrelated source that a bounded analysis must not materialize.
 
 Every assurance branch is immutable after a platform test pins its commit. Public and private repositories receive the same signed commit objects so visibility changes authentication only.
