@@ -3,8 +3,8 @@ version: 1
 context:
   /moldea/context/refund-policy.md:
     bindings:
-      - path: /src/policy/refund-policy.ts
+      - path: /src/replacement/refund-policy.ts
         symbol: canApproveRefund
     affectedBy:
-      - /src/policy/**
+      - /src/replacement/**
       - /src/services/refund-service.ts

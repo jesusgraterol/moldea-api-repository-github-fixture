@@ -4,6 +4,6 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "test": "node --experimental-strip-types --test src/policy/refund-policy.test.ts"
+    "test": "node --experimental-strip-types --test src/replacement/refund-policy.test.ts"
   }
 }

@@ -1,6 +1,6 @@
 import type { IRefundRequest } from "../contracts.ts";
 
-import { canApproveRefund } from "../policy/refund-policy.ts";
+import { canApproveRefund } from "../replacement/refund-policy.ts";
 
 // result returned by the example refund service
 export type IRefundDecision = {
